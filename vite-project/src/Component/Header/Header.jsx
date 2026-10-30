@@ -61,14 +61,15 @@ function Header() {
               onClick={() => setIsSearchOpen(!isSearchOpen)}
             >
               <Search size={20} />
-              {isSearchOpen && (
-                <input
-                  type="text"
-                  placeholder="Movie title"
-                  className={styles.searchInput}
-                />
-              )}
             </button>
+
+            {isSearchOpen && (
+              <input
+                type="text"
+                placeholder="Movie title"
+                className={styles.searchInput}
+              />
+            )}
           </div>
 
           {/* Notification */}

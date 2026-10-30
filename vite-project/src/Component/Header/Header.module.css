@@ -1,5 +1,5 @@
 .header {
-    background-color: black;
+    background-color: transparent;
     padding: 16px 0;
     position: fixed;
     width: 100%;
@@ -153,6 +153,7 @@
     font-size: 14px;
     width: 200px;
     transition: color 0.3s ease;
+    caret-color: white;
 }
 
 .searchInput:focus {
