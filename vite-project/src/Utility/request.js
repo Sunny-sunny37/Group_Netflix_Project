@@ -1,8 +1,8 @@
 import { Import } from "lucide-react";
 
 // const API_KEY = "02bf8545ed05b0021c42a0adf97ae765";
-//const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
-const API_KEY = "02bf8545ed05b0021c42a0adf97ae765";
+const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+// const API_KEY = "/trending/all/week?api_key=${API_KEY}&language=en-US";
 const requests = {
   fetchTrending: `/trending/all/week?api_key=${API_KEY}&language=en-US`,
   fetchNetflixOriginals: `/discover/tv?api_key=${API_KEY}&with_networks=213`,
@@ -14,3 +14,5 @@ const requests = {
   fetchDocumentaries: `/discover/movie?api_key=${API_KEY}&with_genres=99`,
 };
 export default requests;
+
+// https://api.themoviedb.org/3/trending/all/week?api_key=02bf8545ed05b0021c42a0adf97ae765&language=en-US

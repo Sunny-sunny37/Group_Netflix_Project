@@ -1,13 +1,14 @@
-import React, { useState, useEffect } from "react";
 import styles from "./DisplyRow.module.css";
-import SlideShow from "../Row_slider/RowSlider";
-import { movieInstance } from "../../Utility/movieinstanc";
-import requests from "../../Utility/requestURL";
+import SlideShow from "../Row_slider/RowSlider.jsx";
+import { Movieinstance } from "../../Utility/Movieinstance.js";
+import requests from "../../Utility/request.js";
+import { useEffect, useState } from "react";
 
-function DisplyRow() {
-  const [movies, setMovies] = useState({
+function DisplayRow() {
+  // Store the movie lists in React state
+  const [movies, setmovies] = useState({
     trending: [],
-    netflixOriginals: [],
+    netflixOriginal: [],
     topRated: [],
     action: [],
     comedy: [],
@@ -16,11 +17,17 @@ function DisplyRow() {
     documentaries: [],
   });
 
-  const fetchMovies = async () => {
+  // Fetch movies when the component first mounts
+  useEffect(() => {
+    fetchmovies();
+  }, []);
+
+  // Fetch all eight movie categories
+  const fetchmovies = async () => {
     try {
       const [
         trendingRes,
-        netflixRes,
+        netflixOriginalRes,
         topRatedRes,
         actionRes,
         comedyRes,
@@ -28,19 +35,20 @@ function DisplyRow() {
         romanceRes,
         docRes,
       ] = await Promise.all([
-        movieInstance.get(requests.fetchTrending),
-        movieInstance.get(requests.fetchNetflixOriginals),
-        movieInstance.get(requests.fetchTopRatedMovies),
-        movieInstance.get(requests.fetchActionMovies),
-        movieInstance.get(requests.fetchComedyMovies),
-        movieInstance.get(requests.fetchHorrorMovies),
-        movieInstance.get(requests.fetchRomanceMovies),
-        movieInstance.get(requests.fetchDocumentaries),
+        Movieinstance.get(requests.fetchTrending),
+        Movieinstance.get(requests.fetchNetflixOriginals),
+        Movieinstance.get(requests.fetchTopRatedMovies),
+        Movieinstance.get(requests.fetchActionMovies),
+        Movieinstance.get(requests.fetchComedyMovies),
+        Movieinstance.get(requests.fetchHorrorMovies),
+        Movieinstance.get(requests.fetchRomanceMovies),
+        Movieinstance.get(requests.fetchDocumentaries),
       ]);
 
-      setMovies({
+      // Save the results in state
+      setmovies({
         trending: trendingRes.data.results,
-        netflixOriginals: netflixRes.data.results,
+        netflixOriginal: netflixOriginalRes.data.results,
         topRated: topRatedRes.data.results,
         action: actionRes.data.results,
         comedy: comedyRes.data.results,
@@ -53,27 +61,18 @@ function DisplyRow() {
     }
   };
 
-  // useEffect to run fetchMovies once when the component mounts
-  useEffect(() => {
-    fetchMovies();
-  }, []);
-
   return (
-    <div className={styles.mainWrapper}>
-      {/* 
-        Pass the specific arrays to each SlideShow.
-        I updated the titles to match the data you are fetching!
-      */}
-      <SlideShow titel="Trending Now" movies={movies.trending} />
-      <SlideShow titel="Netflix Originals" movies={movies.netflixOriginals} />
-      <SlideShow titel="Top Rated" movies={movies.topRated} />
-      <SlideShow titel="Action Movies" movies={movies.action} />
-      <SlideShow titel="Comedy Movies" movies={movies.comedy} />
-      <SlideShow titel="Horror Movies" movies={movies.horror} />
-      <SlideShow titel="Romance Movies" movies={movies.romance} />
-      <SlideShow titel="Documentaries" movies={movies.documentaries} />
+    <div className={styles.mainwrapper}>
+      <SlideShow title="Netflix Trending" Movies={movies.trending} />
+      <SlideShow title="Netflix Originals" Movies={movies.netflixOriginal} />
+      <SlideShow title="Top Rated" Movies={movies.topRated} />
+      <SlideShow title="Action" Movies={movies.action} />
+      <SlideShow title="Comedy" Movies={movies.comedy} />
+      <SlideShow title="Horror" Movies={movies.horror} />
+      <SlideShow title="Romance" Movies={movies.romance} />
+      <SlideShow title="Documentaries" Movies={movies.documentaries} />
     </div>
   );
 }
 
-export default DisplyRow;
+export default DisplayRow;

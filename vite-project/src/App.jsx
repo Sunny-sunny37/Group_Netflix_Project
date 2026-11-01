@@ -1,16 +1,17 @@
-import { useState } from 'react'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-import Footer from "./Components/Footer/Footer"
-import Header from './Component/Header/Header'
-
+import { useState } from "react";
+import "./App.css";
+import Header from "./Component/Header/Header";
+import Banner from "./Component/Banner/Banner";
+import DisplayRow from "./Component/DisplyRow/DisplyRow";
+import Footer from "./Component/Footer/Footer";
 function App() {
-
   return (
     <>
-     <Footer/>
+      <Header />
+      <Banner />
+      <DisplayRow />
+      <Footer />
     </>
-  )
+  );
 }
-
-export default App
+export default App;

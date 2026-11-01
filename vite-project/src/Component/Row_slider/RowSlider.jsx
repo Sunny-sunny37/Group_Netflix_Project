@@ -1,25 +1,23 @@
-import React from 'react'
-import styles from "./RowSlider.module";
-import MovieCard from "../MovieCaed/MovieCard";
+import MovieCard from "../MovieCard/MovieCard";
+import styles from "./RowSlider.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-import { Navigation } from "swiper/modules";
-
-const RowSlider = () => {
+function RowSlider({ title, Movies }) {
   return (
-    <div>
-      <h1 className={styles.title}>{title}</h1>
-      <div className={styles.Row}>
+    <div className={styles.title}>
+      <h2>{title}</h2>
+      <div className={styles.row}>
         <Swiper
           modules={[Navigation]}
+          navigation
           spaceBetween={10}
           slidesPerView={5.8}
-          navigation
         >
-          {movies?.map((movie) => (
+          {Movies?.map((movie) => (
             <SwiperSlide key={movie.id}>
-              <MovieCard movie={movie} />
+              <MovieCard Movie={movie} />
             </SwiperSlide>
           ))}
         </Swiper>
@@ -27,5 +25,4 @@ const RowSlider = () => {
     </div>
   );
 }
-
-export default RowSlider
+export default RowSlider;
