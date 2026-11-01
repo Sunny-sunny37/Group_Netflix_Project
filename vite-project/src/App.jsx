@@ -1,11 +1,11 @@
 import { useState } from 'react'
+import Header from './Component/Header/Header'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
-
+<Header/>
     </>
   )
 }
