@@ -8,11 +8,11 @@ function RowSlider({ title, Movies }) {
   return (
     <div className={styles.title}>
       <h2>{title}</h2>
-      <div className={styles.row}>
+      <div className={styles.Row}>
         <Swiper
           modules={[Navigation]}
           navigation
-          spaceBetween={10}
+          spaceBetween={25}
           slidesPerView={5.8}
         >
           {Movies?.map((movie) => (
