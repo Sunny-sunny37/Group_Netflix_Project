@@ -62,7 +62,7 @@ function DisplayRow() {
   };
 
   return (
-    <div className={styles.mainwrapper}>
+    <div className={styles.mainWrapper}>
       <SlideShow title="Netflix Trending" Movies={movies.trending} />
       <SlideShow title="Netflix Originals" Movies={movies.netflixOriginal} />
       <SlideShow title="Top Rated" Movies={movies.topRated} />
